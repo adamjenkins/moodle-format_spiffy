@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-20
+
+### Fixed
+
+- The "What's next" list template now carries the standard Moodle licence header (Marketplace review, issue #1).
+- Each raw (`PARAM_RAW`) text input now says in a comment why it is raw and where it is cleaned.
+- Removed unused variables the code checker flagged.
+
 ## [0.1.1] - 2026-11-09
 
 ### Added

@@ -41,6 +41,7 @@ class message_unfinished extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id'),
+            // Raw here because teacher::message_unfinished() cleans it with PARAM_TEXT and checks its length.
             'message' => new external_value(PARAM_RAW, 'The message, plain text (tags are removed)'),
             'dryrun' => new external_value(PARAM_BOOL, 'Only count the recipients', VALUE_DEFAULT, false),
         ]);

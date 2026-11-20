@@ -273,6 +273,7 @@ class mod_forum extends handler {
         if (!$discussion || !$this->supports_inline()) {
             throw new \moodle_exception('nopostforum', 'forum');
         }
+        // Raw like core's own add_discussion_post parameter: the forum stores and formats the post itself.
         $message = trim(clean_param((string)($data['message'] ?? ''), PARAM_RAW));
         if ($message === '') {
             throw new \moodle_exception('forum_emptyreply', 'format_spiffy');

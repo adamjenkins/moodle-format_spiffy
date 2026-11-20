@@ -41,6 +41,8 @@ class inline_action extends external_api {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id'),
             'action' => new external_value(PARAM_ALPHANUMEXT, 'Action name'),
+            // Raw JSON: execute() decodes it and clean_data() keeps only strings and arrays of strings; each
+            // card's process_action() then applies its own PARAM_* type to every field it reads.
             'data' => new external_value(PARAM_RAW, 'The action data, a JSON object of strings and arrays of strings'),
             'sectionid' => new external_value(PARAM_INT, 'Section of the page, 0 for the course page', VALUE_DEFAULT, 0),
         ]);

@@ -390,7 +390,7 @@ class mod_lesson extends handler {
 
     #[\Override]
     protected function export_done(renderer_base $output): ?array {
-        global $CFG, $DB, $USER;
+        global $CFG, $USER;
         require_once($CFG->libdir . '/gradelib.php');
         $settings = $this->get_settings();
         $finished = $this->has_finished();

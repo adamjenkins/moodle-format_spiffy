@@ -156,7 +156,7 @@ final class sequential_test extends advanced_testcase {
         $CFG->enablecompletion = 1;
         $generator = $this->getDataGenerator();
         $course = $generator->create_course(['format' => 'spiffy', 'numsections' => 1, 'enablecompletion' => 1, 'summary' => '']);
-        $first = $generator->create_module('page', ['course' => $course->id, 'section' => 1]);
+        $generator->create_module('page', ['course' => $course->id, 'section' => 1]);
         $second = $generator->create_module('page', ['course' => $course->id, 'section' => 1]);
         $third = $generator->create_module('page', ['course' => $course->id, 'section' => 1,
             'completion' => COMPLETION_TRACKING_MANUAL]);

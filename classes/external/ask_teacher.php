@@ -39,6 +39,7 @@ class ask_teacher extends external_api {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id'),
             'teacherid' => new external_value(PARAM_INT, 'User id of the teacher to ask'),
+            // Raw here because tools::ask_teacher() cleans it with PARAM_TEXT and checks its length.
             'message' => new external_value(PARAM_RAW, 'The question, plain text (tags are removed)'),
         ]);
     }

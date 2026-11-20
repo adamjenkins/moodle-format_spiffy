@@ -38,6 +38,7 @@ class save_note extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id'),
+            // Raw here because tools::save_note() cleans it with PARAM_TEXT and checks its length.
             'note' => new external_value(PARAM_RAW, 'The note, plain text (tags are removed); empty to remove it'),
         ]);
     }

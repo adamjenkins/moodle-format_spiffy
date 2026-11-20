@@ -135,7 +135,6 @@ class mod_choice extends handler {
                 ];
             }
         }
-        [$open] = choice_get_availability_status($choice);
         $canchange = !empty($choice->allowupdate) && has_capability('mod/choice:choose', $context)
             && (empty($choice->timeclose) || $choice->timeclose > time());
         return ['template' => 'format_spiffy/inline/choice_done', 'context' => [

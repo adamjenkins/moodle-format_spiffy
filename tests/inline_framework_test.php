@@ -96,7 +96,7 @@ final class inline_framework_test extends advanced_testcase {
         global $CFG;
         require_once($CFG->dirroot . '/mod/choice/lib.php');
         $this->resetAfterTest();
-        [$course, $cm] = $this->setup_choice(['allowupdate' => 1]);
+        [, $cm] = $this->setup_choice(['allowupdate' => 1]);
         $options = $this->option_ids($cm->instance);
 
         $result = inline_action::execute($cm->id, 'choose', json_encode(['option' => (string)$options['Tuesday']]));

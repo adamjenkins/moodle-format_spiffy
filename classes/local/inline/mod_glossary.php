@@ -248,6 +248,7 @@ class mod_glossary extends handler {
         switch ($action) {
             case 'add':
                 $concept = trim(clean_param((string)($data['concept'] ?? ''), PARAM_TEXT));
+                // Raw like core's own add_entry parameter: the glossary stores and formats the definition itself.
                 $definition = trim(clean_param((string)($data['definition'] ?? ''), PARAM_RAW));
                 if ($concept === '' || $definition === '') {
                     throw new \moodle_exception('glossary_empty', 'format_spiffy');
@@ -487,6 +488,7 @@ class mod_glossary extends handler {
             if (!$commentson) {
                 throw new \moodle_exception('commentsnotenabled', 'moodle');
             }
+            // Raw like core's own add_comments parameter: the comments API stores and formats the text itself.
             $content = trim(clean_param((string)($data['content'] ?? ''), PARAM_RAW));
             if ($content === '') {
                 throw new \moodle_exception('peer_emptycomment', 'format_spiffy');
